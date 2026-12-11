@@ -22,6 +22,12 @@ Good candidates: a PortSwigger lab, a Wireshark pcap analysis, a Wazuh alert inv
 },
 ```
 
+## SOC lab project page (`src/data/socLab.ts`)
+- Screenshots for each investigation: save them in `public/projects/snort-wazuh-lab/` and set `evidence`. Blur IP addresses, usernames and hostnames you do not want public.
+- `observations` for each investigation, in your own words.
+- A `url` for each entry in `documentation` once it exists.
+- Check the methodology steps and role description match what you did.
+
 ## 2. Resume
 Put the file at `public/resume.pdf`, then set `resumeUrl = '/resume.pdf'` in `src/data/profile.ts`.
 

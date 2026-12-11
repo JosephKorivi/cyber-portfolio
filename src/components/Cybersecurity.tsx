@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import {
   Terminal,
@@ -11,6 +12,7 @@ import {
   FileSearch,
   Search,
   ChevronDown,
+  ArrowRight,
   ExternalLink,
   CheckCircle2,
   Clock,
@@ -23,6 +25,7 @@ import {
   cyberCaseStudies,
   type CyberCaseStudy,
 } from '@/data/cybersecurity';
+import { socLab } from '@/data/socLab';
 
 const iconMap: Record<string, LucideIcon> = {
   terminal: Terminal,
@@ -174,6 +177,24 @@ export function Cybersecurity() {
           title="Cybersecurity Lab"
           description="Hands-on practice in web application testing, reconnaissance, packet analysis, and security monitoring, all in authorized lab environments."
         />
+
+        {/* Featured project */}
+        <article className="card-surface card-surface-hover mb-12 flex flex-col gap-6 p-6 lg:flex-row lg:items-center lg:justify-between lg:p-8">
+          <div className="min-w-0">
+            <p className="font-mono text-xs text-brand-400">Featured security project</p>
+            <h3 className="mt-2 text-lg font-bold leading-snug text-white md:text-xl">{socLab.title}</h3>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-400">{socLab.summary}</p>
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Main technologies">
+              {['Snort 3', 'Wazuh', 'Sysmon', 'Wireshark', 'VMware'].map((tool) => (
+                <li key={tool} className="tag">{tool}</li>
+              ))}
+            </ul>
+          </div>
+          <Link href={socLab.path} className="btn-primary shrink-0">
+            View project
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </article>
 
         {/* Topic cards */}
         <div className="mb-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

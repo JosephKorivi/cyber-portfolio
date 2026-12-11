@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import { Menu, X, Terminal } from 'lucide-react';
 import { navLinks } from '@/data/navigation';
 
@@ -8,12 +9,18 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const isHome = usePathname() === '/';
+  // Project pages sit under the Cybersecurity section.
+  const currentSection = isHome ? activeSection : 'cybersecurity';
+  // Section links need the home path when followed from another page.
+  const toHref = (hash: string) => (isHome ? hash : `/${hash}`);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+      if (!isHome) return;
 
       const sections = navLinks.map((link) => link.href.slice(1));
       const offset = window.scrollY + 120;
@@ -30,7 +37,7 @@ export function Navbar() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isHome]);
 
   // Keyboard handling for mobile menu
   useEffect(() => {
@@ -92,8 +99,11 @@ export function Navbar() {
     };
   }, [isOpen]);
 
-  const handleNavClick = (href: string) => {
+  const handleNavClick = (event: React.MouseEvent, href: string) => {
     setIsOpen(false);
+    // Elsewhere, let the browser follow the link to the home page.
+    if (!isHome) return;
+    event.preventDefault();
     // Use scrollIntoView with scroll-margin handled by CSS scroll-padding-top
     const el = document.querySelector(href);
     el?.scrollIntoView({ behavior: 'smooth' });
@@ -111,11 +121,8 @@ export function Navbar() {
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5 md:px-12">
           {/* Logo */}
           <a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('#home');
-            }}
+            href={toHref('#home')}
+            onClick={(e) => handleNavClick(e, '#home')}
             className="flex items-center gap-2 font-mono text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-base rounded"
           >
             <Terminal className="h-5 w-5 text-brand-400" />
@@ -126,15 +133,12 @@ export function Navbar() {
           <ul className="hidden items-center gap-0.5 lg:flex">
             {navLinks.map((link) => {
               const sectionId = link.href.slice(1);
-              const isActive = activeSection === sectionId;
+              const isActive = currentSection === sectionId;
               return (
                 <li key={link.href}>
                   <a
-                    href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(link.href);
-                    }}
+                    href={toHref(link.href)}
+                    onClick={(e) => handleNavClick(e, link.href)}
                     className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
                       isActive
                         ? 'text-brand-300'
@@ -179,15 +183,12 @@ export function Navbar() {
           <nav className="relative flex h-full flex-col items-center justify-center gap-1 px-6">
             {navLinks.map((link) => {
               const sectionId = link.href.slice(1);
-              const isActive = activeSection === sectionId;
+              const isActive = currentSection === sectionId;
               return (
                 <a
                   key={link.href}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(link.href);
-                  }}
+                  href={toHref(link.href)}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className={`inline-flex items-center gap-2 rounded-lg px-6 py-3 text-lg font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
                     isActive ? 'text-brand-300' : 'text-gray-300 hover:text-white'
                   }`}
