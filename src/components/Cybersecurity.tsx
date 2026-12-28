@@ -139,16 +139,20 @@ function CaseStudyCard({ study }: { study: CyberCaseStudy }) {
           </div>
 
           {/* Remediation */}
-          <div>
-            <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-brand-400">Remediation</h4>
-            <p className="text-sm text-gray-400">{study.remediation}</p>
-          </div>
+          {study.remediation && (
+            <div>
+              <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-brand-400">Remediation</h4>
+              <p className="text-sm text-gray-400">{study.remediation}</p>
+            </div>
+          )}
 
           {/* Lessons */}
-          <div>
-            <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-brand-400">Lessons Learned</h4>
-            <p className="text-sm text-gray-400">{study.lessons}</p>
-          </div>
+          {study.lessons && (
+            <div>
+              <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-brand-400">Lessons Learned</h4>
+              <p className="text-sm text-gray-400">{study.lessons}</p>
+            </div>
+          )}
 
           {/* Report link */}
           {study.reportUrl && (
@@ -175,7 +179,7 @@ export function Cybersecurity() {
         <SectionHeading
           eyebrow="cybersecurity"
           title="Cybersecurity Lab"
-          description="Hands-on practice in web application testing, reconnaissance, packet analysis, and security monitoring, all in authorized lab environments."
+          description="Hands-on work in security monitoring, network detection, packet analysis, reconnaissance, and web application testing, all in authorized lab environments."
         />
 
         {/* Featured project */}

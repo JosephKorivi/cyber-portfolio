@@ -1,7 +1,7 @@
 export interface ExperienceItem {
   role: string;
   organization: string;
-  type: 'work' | 'training';
+  type: 'work' | 'training' | 'education';
   startDate?: string;
   endDate?: string;
   location?: string;
@@ -27,34 +27,63 @@ export const experiences: ExperienceItem[] = [
     current: true,
   },
   {
-    role: 'Cybersecurity Training — WILA',
+    role: 'Advanced Diploma in Cybersecurity',
     organization: 'WILA',
     type: 'training',
     description:
-      'Hands-on cybersecurity training covering Linux, networking fundamentals, and security concepts in a structured learning environment.',
+      'Structured cybersecurity diploma, currently in progress, covering Linux, networking fundamentals, and security concepts.',
     responsibilities: [
-      'Practiced Linux administration and command-line skills',
-      'Studied networking fundamentals, TCP/IP, and the OSI model',
-      'Gained exposure to security tools and methodologies',
+      'Practicing Linux administration and command-line skills',
+      'Studying networking fundamentals, TCP/IP, and the OSI model',
+      'Gaining exposure to security tools and methodologies',
     ],
     technologies: ['Linux', 'Networking', 'TCP/IP', 'Security fundamentals'],
-    current: false,
+    current: true,
   },
   {
-    role: 'Software Engineer',
+    role: 'Software Developer',
     organization: 'Koding Caravan Pvt. Ltd.',
     type: 'work',
+    startDate: 'Aug 2025',
+    endDate: 'Nov 2026',
     description:
       'Full-stack and mobile application development across multiple projects, working with React Native, Next.js, Node.js, and related technologies.',
     responsibilities: [
-      'Developed and maintained mobile and web applications using React Native, Next.js, and Node.js',
-      'Collaborated on backend API design and integration',
-      'Contributed to code quality, debugging, and feature implementation',
-      // TODO: Add verified accomplishments
+      'Developed and maintained web and mobile applications using React Native, Next.js, and Node.js',
+      'Integrated REST APIs and worked with authentication, authorization, and access-control mechanisms',
+      'Diagnosed and resolved application and API issues through debugging and systematic troubleshooting',
+      'Worked with database operations and application integration workflows',
+      'Applied knowledge of application architecture and security considerations during development',
     ],
-    technologies: ['React Native', 'Next.js', 'Node.js', 'JavaScript', 'TypeScript'],
+    technologies: ['React Native', 'Next.js', 'Node.js', 'REST APIs', 'JavaScript', 'TypeScript'],
     current: false,
   },
+  {
+    role: 'B.Tech, Computer Science and Engineering',
+    organization: 'Vasireddy Venkatadri Institute of Technology',
+    type: 'education',
+    location: 'Guntur, India',
+    description: 'Graduated in 2025 with a CGPA of 8.26 / 10.',
+    responsibilities: [],
+    technologies: [],
+    current: false,
+  },
+];
+
+export interface Certificate {
+  issuer: string;
+  title: string;
+}
+
+// CEH v13 and the WILA diploma are listed above as training, so they are not repeated here.
+export const certificates: Certificate[] = [
+  { issuer: 'Cisco Networking Academy', title: 'Introduction to Cybersecurity' },
+  { issuer: 'Fortinet', title: 'Cybersecurity and Cloud Fundamentals' },
+  { issuer: 'KC7 Foundation', title: 'Completed a Cybersecurity Investigation' },
+  { issuer: 'KC7 Foundation', title: 'Kusto Query Language' },
+  { issuer: 'Centri', title: 'Network Analysis' },
+  { issuer: 'HackerRank', title: 'SQL' },
+  { issuer: 'freeCodeCamp', title: 'Responsive Web Design' },
 ];
 
 export interface LearningItem {

@@ -29,7 +29,7 @@ Good candidates: a PortSwigger lab, a Wireshark pcap analysis, a Wazuh alert inv
 - Check the methodology steps and role description match what you did.
 
 ## 2. Resume
-Put the file at `public/resume.pdf`, then set `resumeUrl = '/resume.pdf'` in `src/data/profile.ts`.
+`public/resume.pdf` is the SOC Analyst version of your resume. It includes your phone number, so replace it if you do not want that public. To offer a different version, replace the file.
 
 ## 3. Project links and challenges
 In `src/data/projects.ts`, add `liveUrl` / `githubUrl` and replace each `TODO` challenge.

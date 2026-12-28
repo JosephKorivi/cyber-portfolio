@@ -19,7 +19,7 @@ const milestones = [
     num: '03',
     title: 'Cybersecurity',
     description:
-      'Practicing web application testing, Nmap scanning, and Wireshark analysis in authorized labs.',
+      'Built a multi-VM SOC lab with Snort 3, Wazuh, and Sysmon, ran Nmap and Wireshark analysis, and completed the PortSwigger Apprentice labs.',
   },
   {
     num: '04',
@@ -49,7 +49,7 @@ export function About() {
                 From building applications to understanding how they break.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-gray-400 md:text-lg">
-                I&apos;m a software engineer moving into cybersecurity, with the perspective of someone
+                I&apos;m a software developer who moved into cybersecurity, with the perspective of someone
                 who has built real applications.
               </p>
             </div>
@@ -61,9 +61,9 @@ export function About() {
               </p>
               <p>
                 Building software sparked a deeper interest in how systems behave beneath the
-                surface. I&apos;m now developing practical skills in Linux, networking, and authorized
-                security testing, connecting my development experience with a growing focus on
-                application security and penetration testing.
+                surface. I&apos;ve since built hands-on skills in Linux, networking, security monitoring, and
+                authorized security testing, connecting my development experience with SOC work and
+                application security.
               </p>
             </div>
 

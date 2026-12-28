@@ -50,15 +50,14 @@ export const socialLinks: SocialLink[] = [
   },
 ];
 
-// TODO: Add public/resume.pdf, then set this to '/resume.pdf' to show the resume buttons
-export const resumeUrl: string | null = null;
+export const resumeUrl: string | null = '/resume.pdf';
 
 export const heroData = {
   name: 'Joseph Korivi',
   headline: 'I analyze traffic, test applications, and learn how to defend them.',
-  roles: 'SOC Analyst | Penetration Testing | Application Security',
+  roles: 'SOC Analyst | Security Monitoring | Web Application Security',
   description:
-    'Software engineer moving into cybersecurity. I practice web testing with Burp Suite, scanning with Nmap, packet analysis with Wireshark, and monitoring with Wazuh in authorized labs, alongside CEH v13 training.',
+    'Junior cybersecurity professional with 15 months of software development experience. I have built and run a multi-VM SOC lab with Snort 3, Wazuh, Sysmon, and Wireshark, and completed the PortSwigger Apprentice labs with Burp Suite. B.Tech in Computer Science, pursuing an Advanced Diploma in Cybersecurity and CEH v13 training.',
 };
 
 export const contactData = {

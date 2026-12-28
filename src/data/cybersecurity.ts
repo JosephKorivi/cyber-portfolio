@@ -14,8 +14,8 @@ export interface CyberCaseStudy {
   evidence?: string;
   findings: string;
   severity?: 'low' | 'medium' | 'high' | 'critical' | 'info';
-  remediation: string;
-  lessons: string;
+  remediation?: string;
+  lessons?: string;
   reportUrl?: string;
   status: 'completed' | 'in-progress' | 'planned';
 }
@@ -24,23 +24,23 @@ export const cyberTopics: CyberTopic[] = [
   {
     title: 'Web Application Security Testing',
     description:
-      'Using Burp Suite on intentionally vulnerable applications to understand how common web flaws are found, exploited, and fixed.',
+      'Burp Suite on PortSwigger Web Security Academy: all Apprentice labs across seven vulnerability categories, plus additional Practitioner labs.',
     icon: 'shield',
-    status: 'in-progress',
+    status: 'completed',
   },
   {
     title: 'Nmap Scanning & Enumeration',
     description:
-      'Host, port, and service discovery against systems in authorized lab environments.',
+      'Host discovery, port scanning, and service enumeration against Metasploitable in a controlled lab.',
     icon: 'fileSearch',
-    status: 'in-progress',
+    status: 'completed',
   },
   {
     title: 'Wireshark Packet Analysis',
     description:
-      'Capturing and analyzing network traffic, identifying protocols, inspecting packets, and understanding communication flows.',
+      'Capturing and analyzing TCP/IP, DNS, HTTP/HTTPS, and ICMP traffic, and using packets to verify what detection tools report.',
     icon: 'wifi',
-    status: 'in-progress',
+    status: 'completed',
   },
   {
     title: 'Online Security Labs',
@@ -54,7 +54,7 @@ export const cyberTopics: CyberTopic[] = [
     description:
       'Linux command line, permissions, processes, and shell scripting, plus Kali Linux lab setup in virtual machines.',
     icon: 'terminal',
-    status: 'in-progress',
+    status: 'completed',
   },
   {
     title: 'OSINT & Reconnaissance',
@@ -73,9 +73,9 @@ export const cyberTopics: CyberTopic[] = [
   {
     title: 'Security Monitoring & Detection',
     description:
-      'Working with Wazuh, Sysmon, and Snort 3 for endpoint logging, network intrusion detection, and alert review.',
+      'Snort 3 network detection, Wazuh SIEM, and Sysmon endpoint telemetry in a multi-VM SOC lab, with alert investigation.',
     icon: 'network',
-    status: 'in-progress',
+    status: 'completed',
   },
 ];
 
@@ -102,5 +102,41 @@ export const cyberCaseStudies: CyberCaseStudy[] = [
       'Gained practical understanding of routing configuration, subnet design, and connectivity troubleshooting.',
     status: 'completed',
   },
-  // TODO: Add additional case studies as hands-on work is completed
+  {
+    title: 'Network Reconnaissance & Traffic Analysis Lab',
+    objective:
+      'Practice host discovery, port scanning, and service enumeration, and understand the traffic these scans produce.',
+    scope:
+      'Controlled lab environment with Kali Linux and an intentionally vulnerable Metasploitable target. No real systems or networks involved.',
+    tools: ['Nmap', 'Wireshark', 'Kali Linux', 'Metasploitable'],
+    methodology: [
+      'Performed host discovery, port scanning, and service enumeration with Nmap',
+      'Captured the traffic with Wireshark',
+      'Analyzed TCP/IP communication and DNS, HTTP/HTTPS, and ICMP traffic at packet level',
+      'Reviewed the exposed services for potential network security weaknesses',
+    ],
+    findings:
+      'Identified exposed services on the lab target and examined the weaknesses they could represent.',
+    severity: 'info',
+    status: 'completed',
+  },
+  {
+    title: 'Web Application Security Testing on PortSwigger Web Security Academy',
+    objective:
+      'Learn how common web vulnerabilities are found and exploited, so they can be recognized and prevented.',
+    scope:
+      'PortSwigger Web Security Academy labs, which are intentionally vulnerable and provided for practice.',
+    tools: ['Burp Suite', 'Kali Linux', 'PortSwigger Web Security Academy'],
+    methodology: [
+      'Intercepted and modified HTTP requests and responses with Burp Proxy',
+      'Validated findings with Repeater and request-based testing with Intruder',
+      'Used Burp Scanner and extensions for discovery and testing automation',
+      'Identified and tested SQL injection, authentication weaknesses, and access control flaws',
+      'Documented the testing methodology and findings',
+    ],
+    findings:
+      'Completed all Apprentice-level labs across the seven vulnerability categories, plus additional Practitioner-level labs.',
+    severity: 'info',
+    status: 'completed',
+  },
 ];

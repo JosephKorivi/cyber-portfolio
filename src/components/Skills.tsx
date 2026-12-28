@@ -46,7 +46,7 @@ const categoryGroups: Record<string, string[]> = {
   frontend: ['Frontend & Mobile'],
   backend: ['Backend'],
   'data-cloud': ['Databases & Storage', 'Cloud & DevOps'],
-  cybersecurity: ['Cybersecurity & Systems'],
+  cybersecurity: ['SOC & Security Monitoring', 'Cybersecurity & Systems'],
   tools: ['Other Technical Areas'],
 };
 
@@ -56,6 +56,7 @@ const categoryDescriptions: Record<string, string> = {
   Backend: 'Developing APIs and dependable backend services.',
   'Databases & Storage': 'Working with relational and NoSQL databases.',
   'Cloud & DevOps': 'Deploying, automating, and managing applications.',
+  'SOC & Security Monitoring': 'Detecting, triaging, and investigating events with SIEM, IDS, and endpoint telemetry.',
   'Cybersecurity & Systems': 'Analyzing, testing, and securing systems through labs and training.',
   'Other Technical Areas': 'Tools and concepts that support my work.',
 };

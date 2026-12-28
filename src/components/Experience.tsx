@@ -17,6 +17,7 @@ import {
   experiences,
   learningJourney,
   learningStatusMeta,
+  certificates,
 } from '@/data/experience';
 
 const learningIconMap: Record<string, LucideIcon> = {
@@ -37,6 +38,7 @@ function ExperienceCard({
 }) {
   const isWork = experience.type === 'work';
   const Icon = isWork ? Briefcase : GraduationCap;
+  const hasDetails = experience.responsibilities.length > 0 || experience.technologies.length > 0;
 
   return (
     <div className="relative pl-10">
@@ -83,6 +85,8 @@ function ExperienceCard({
 
         <p className="mt-4 text-sm leading-relaxed text-gray-400">{experience.description}</p>
 
+        {hasDetails && (
+        <>
         <ul className="mt-4 space-y-1.5">
           {experience.responsibilities.map((resp, i) => (
             <li key={i} className="flex gap-2 text-sm text-gray-400">
@@ -97,6 +101,8 @@ function ExperienceCard({
             <span key={tech} className="tag">{tech}</span>
           ))}
         </div>
+        </>
+        )}
       </div>
     </div>
   );
@@ -164,6 +170,19 @@ export function Experience() {
                 );
               })}
             </div>
+
+            <h3 className="mb-4 mt-10 flex items-center gap-2 font-mono text-sm text-brand-400">
+              <GraduationCap className="h-4 w-4" />
+              certificates/
+            </h3>
+            <ul className="card-surface divide-y divide-base-border">
+              {certificates.map((cert) => (
+                <li key={cert.issuer + cert.title} className="px-5 py-3">
+                  <p className="text-sm font-semibold text-white">{cert.title}</p>
+                  <p className="text-xs text-gray-500">{cert.issuer}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
